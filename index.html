@@ -1,258 +1,272 @@
 <!DOCTYPE html>
-<html lang="ar" dir="auto">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Noufel | Professional Portfolio</title>
-    <!-- استدعاء Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- استدعاء خطوط Google -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
-    <!-- استدعاء أيقونات FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- استدعاء مكتبة الحركات AOS -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
-    <style>
-        html { scroll-behavior: smooth; }
-        body {
-            font-family: 'Cairo', 'Poppins', sans-serif;
-            background-color: #fafafa;
-            overflow-x: hidden;
-        }
-        
-        /* تأثير النص المفرغ */
-        .text-outline {
-            color: transparent;
-            -webkit-text-stroke: 2px #111;
-        }
-
-        /* تنسيق العناوين الكبيرة */
-        .hero-title {
-            font-family: 'Poppins', sans-serif;
-            font-size: clamp(4rem, 14vw, 11rem);
-            font-weight: 900;
-            line-height: 0.85;
-            letter-spacing: -2px;
-            text-transform: uppercase;
-        }
-
-        /* الشكل الهندسي المائل خلف الصورة */
-        .diagonal-shape {
-            position: absolute;
-            top: 10%;
-            left: 50%;
-            transform: translateX(-50%) skewY(-8deg) rotate(4deg);
-            width: 280px;
-            height: 90%;
-            background: linear-gradient(135deg, #111 0%, #333 100%);
-            border-radius: 24px;
-            z-index: -1;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-        }
-
-        /* تخصيص بطاقات المشاريع */
-        .project-card:hover .project-link {
-            padding-right: 10px;
-            color: #3b82f6;
-            border-color: #3b82f6;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noufel Fendi | Web Developer & Visual Designer</title>
+<meta name="description" content="نوفل فندي: مقاول ذاتي في تطوير المواقع الإلكترونية، مصمم واجهات بصرية تعليمية، مقدم بودكاست، ومشارك تقني وإعلامي في فعاليات مختلفة.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--bg:#09090b;--mut:#8b8b93;--line:#232328;--ar:'Reem Kufi',serif;--lt:Syne,sans-serif}
+html.lenis,html.lenis body{height:auto}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--bg);color:#f4f4f5;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+#cur{position:fixed;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;border:1.5px solid #fff;border-radius:50%;pointer-events:none;z-index:99;mix-blend-mode:difference;transition:width .25s,height .25s,margin .25s,background .25s}
+#cur.h{width:62px;height:62px;margin:-31px 0 0 -31px;background:#fff}
+@media(pointer:coarse){#cur{display:none}}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 5vw;position:relative;z-index:20}
+.logo{font:800 1.4rem var(--lt);direction:ltr}
+nav div{display:flex;align-items:center;gap:28px}
+nav a{font:700 .85rem var(--lt);color:var(--mut);transition:.2s}
+nav a:hover{color:#fff}
+nav a.pill{color:#000;background:#fff;padding:8px 20px;border-radius:99px}
+/* hero */
+.hero{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden;padding-bottom:60px;background:radial-gradient(ellipse 60% 50% at 50% 38%,#26262c,transparent 70%)}
+.big{position:absolute;top:2%;left:0;right:0;font:800 clamp(2.8rem,13vw,12rem)/1.1 var(--lt);letter-spacing:-.04em;direction:ltr;z-index:1;user-select:none;overflow:hidden}
+.big span{display:inline-block}
+.stage{position:relative;z-index:2;width:min(88vw,480px);margin-top:clamp(60px,13vw,150px)}
+.me{display:block;width:100%;max-height:62vh;object-fit:contain;filter:grayscale(1) contrast(1.12);-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.ic{position:absolute;left:var(--x);top:var(--y);width:clamp(48px,9vw,78px);aspect-ratio:1;border-radius:23%;display:grid;place-items:center;background-image:linear-gradient(150deg,#fff5,transparent 50%);box-shadow:inset 0 1.5px 0 #fff6,inset 0 -8px 14px #0007,0 18px 28px #000c;translate:calc(var(--mx,0)*var(--k)*1px) calc(var(--my,0)*var(--k)*1px);animation:fl 5.5s ease-in-out var(--d) infinite;will-change:transform;transition:filter .2s}
+.ic:hover{filter:brightness(1.2)}
+.ic img,.ic svg{width:56%;height:56%}
+.iv{filter:invert(1)}
+@keyframes fl{0%,100%{transform:perspective(500px) translateY(0) rotateX(0) rotateY(0)}50%{transform:perspective(500px) translateY(-16px) rotateX(16deg) rotateY(-22deg)}}
+.meta{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;width:min(92vw,1000px);margin-top:6px;direction:ltr;font:600 .8rem/1.6 var(--lt);color:var(--mut);text-align:left}
+.meta span:last-child{text-align:right}
+.meta b{color:#fff}
+.meta .s{display:flex;gap:14px;font-size:1.1rem;color:#fff}
+.lead{position:relative;z-index:3;max-width:680px;margin-top:34px;padding:0 20px;font:700 clamp(1.15rem,2.6vw,1.6rem)/1.9 var(--ar)}
+.lead span{color:var(--mut);font-weight:500}
+.cta{position:relative;z-index:3;display:flex;gap:12px;margin-top:26px;flex-wrap:wrap;justify-content:center}
+.cta a,.btns>*{padding:11px 28px;border-radius:99px;font:700 .95rem var(--ar);border:1.5px solid #fff;cursor:pointer;display:inline-block}
+.cta a:first-child,.btns a{background:#fff;color:#000}
+/* marquee */
+.mq{overflow:hidden;border-block:1px solid var(--line);padding:20px 0;direction:ltr}
+.mq div{display:flex;width:max-content;animation:mq 45s linear infinite}
+.mq span{font:800 clamp(1.8rem,5vw,3.4rem) var(--lt);white-space:nowrap;padding-right:56px;color:transparent;-webkit-text-stroke:1px #6a6a72}
+.mq span::after{content:"✦";margin-left:56px;color:#fff;-webkit-text-stroke:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:100px 5vw}
+.lab{font:700 .75rem var(--lt);letter-spacing:.3em;color:var(--mut);text-transform:uppercase;text-align:center}
+h2{font:700 clamp(2rem,4.4vw,3.2rem)/1.2 var(--ar);text-align:center;margin:10px 0 48px}
+.cnt{text-align:center;color:var(--mut);margin-bottom:30px}
+.cnt b{display:block;font:800 4.4rem var(--lt);color:#fff;line-height:1}
+.pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:820px;margin:auto}
+.pills span{border:1px solid var(--line);padding:10px 20px;border-radius:99px;font:600 1rem var(--ar);transition:background .2s,color .2s}
+.pills span:hover{background:#fff;color:#000}
+/* design posts */
+.gal{overflow:hidden}
+.gt{display:flex;gap:44px;padding:20px 8vw;direction:ltr;width:max-content}
+.post{flex:none;width:max(220px,min(80vw,340px,calc((100vh - 330px)*.8)))}
+.fr{background:#111114;border:1px solid #34343a;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px #000c;transform-style:preserve-3d}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px;font:700 .8rem var(--lt)}
+.top i{margin-left:auto;color:var(--mut)}
+.av{width:28px;height:28px;border-radius:50%;background:conic-gradient(#f09433,#dc2743,#bc1888,#f09433)}
+.ph{aspect-ratio:4/5;background:linear-gradient(160deg,#1c1c20,#0e0e10);display:grid;place-items:center;align-content:center;color:var(--mut);position:relative}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph em{font:800 4rem var(--lt);font-style:normal;color:#26262b}
+.ph small{font-size:.8rem}
+.act{display:flex;gap:16px;align-items:center;padding:10px 14px 4px;font-size:1.25rem}
+.act i:last-child{margin-left:auto}
+.lk{background:none;border:0;color:#fff;font-size:1.25rem;cursor:pointer;padding:0}
+.lk.on{color:#ff3040}
+.cap{padding:2px 14px 14px;font-size:.8rem;color:var(--mut)}
+.cap b{color:#fff;font-family:var(--lt)}
+@media(min-width:801px){.gal{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-block:40px}.gal h2{margin-bottom:20px}}
+@media(max-width:800px){.gal{overflow:visible}.gt{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -5vw;padding:20px 8vw;scrollbar-width:none}.post{scroll-snap-align:center}}
+/* platforms */
+.show{display:grid;grid-template-columns:minmax(210px,1fr) 2.4fr;gap:26px;max-width:1150px;margin:auto}
+#list{display:flex;flex-direction:column;gap:8px}
+#list button{display:flex;align-items:center;gap:14px;background:none;border:1px solid var(--line);color:var(--mut);padding:13px 16px;border-radius:14px;font:600 1rem var(--ar);cursor:pointer;text-align:start;transition:.25s}
+#list b{font:700 .75rem var(--lt)}
+#list span{flex:1}
+#list button:hover,#list button.on{color:#fff;border-color:#fff;background:#151518}
+#list button.on{transform:translateX(-8px)}
+.win{border:1px solid #2c2c32;border-radius:16px;overflow:hidden;background:#0f0f12;box-shadow:0 40px 80px #000d;align-self:start}
+.bar{display:flex;align-items:center;gap:7px;padding:11px 16px;border-bottom:1px solid var(--line);direction:ltr}
+.bar s{width:10px;height:10px;border-radius:50%}
+.bar s:nth-child(1){background:#ff5f57}.bar s:nth-child(2){background:#febc2e}.bar s:nth-child(3){background:#28c840}
+.bar em{margin:0 10px;flex:1;background:#18181c;border-radius:99px;padding:3px 14px;font:600 .75rem var(--lt);font-style:normal;color:var(--mut);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bar button{background:#18181c;border:0;color:var(--mut);font:700 .7rem var(--lt);padding:5px 12px;border-radius:99px;cursor:pointer}
+.bar button.on{background:#fff;color:#000}
+.scr{position:relative;aspect-ratio:16/10;overflow:hidden;background:repeating-linear-gradient(110deg,#141417 0 30px,#18181c 30px 60px);display:grid;place-items:center;text-align:center}
+.scr iframe{position:absolute;border:0;background:#fff;transform-origin:0 0;animation:in .8s}
+@keyframes in{from{opacity:0}}
+.m .scr iframe{border-radius:22px;box-shadow:0 0 0 7px #000,0 0 0 8px #444}
+.lg{width:84px;height:84px;margin:0 auto 14px;border-radius:22px;background:#1a1a1e;display:grid;place-items:center;font-size:2.4rem}
+.lg img{max-width:70%;max-height:70%}
+.foot{display:flex;align-items:center;gap:20px;padding:18px 22px;border-top:1px solid var(--line)}
+.foot div{flex:1}
+.foot h3{font:700 1.3rem var(--ar)}
+.foot p{color:var(--mut);font-size:.9rem;line-height:1.7;margin-top:4px}
+.btns a{padding:9px 22px;white-space:nowrap}
+/* contact */
+#contact{background:#fff;color:#000;text-align:center}
+#contact .lab{color:#666}
+#contact p{color:#555;max-width:560px;margin:0 auto 36px;line-height:1.9}
+.ct{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:40px}
+.ct a{display:flex;align-items:center;gap:10px;padding:14px 28px;border-radius:99px;background:#000;color:#fff;font-weight:600}
+.soc{display:flex;gap:26px;justify-content:center;font-size:1.6rem}
+.soc a{transition:.2s}.soc a:hover{transform:scale(1.2)}
+footer{margin-top:60px;font:600 .8rem var(--lt);color:#888}
+@media(max-width:800px){.show{grid-template-columns:1fr}#list{flex-direction:row;overflow-x:auto;scrollbar-width:none}#list button{flex:none}#list button.on{transform:none}.foot{flex-direction:column;align-items:flex-start}.meta .s{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
 </head>
-<body class="text-gray-800 antialiased selection:bg-black selection:text-white">
+<body>
+<div id="cur"></div>
+<nav>
+  <a class="logo" href="#">noufel.</a>
+  <div><a href="#designs">Designs</a><a href="#projects">Projects</a><a class="pill" href="#contact">Contact</a></div>
+</nav>
 
-    <!-- شريط التنقل -->
-    <nav class="flex justify-between items-center p-6 md:px-12" data-aos="fade-down" data-aos-duration="1000">
-        <div class="font-['Poppins'] font-bold text-2xl tracking-tighter">noufel.</div>
-        <div class="hidden md:flex gap-8 text-sm font-semibold lowercase">
-            <a href="#about" class="hover:text-gray-500 transition">About</a>
-            <a href="#projects" class="hover:text-gray-500 transition">Projects</a>
-            <a href="#contact" class="hover:text-gray-500 transition">Contact</a>
-        </div>
-    </nav>
+<header class="hero">
+  <div class="big" aria-label="PORTFOLIO">PORTFOLIO</div>
+  <div class="stage">
+    <img class="me" src="https://raw.githubusercontent.com/nfel9617-alt/portfolio-/main/noufel.png" alt="Noufel Fendi" fetchpriority="high">
+    <div class="ic" style="--x:0%;--y:4%;--k:22;--d:0s;background-color:#d97757" aria-hidden="true"><img class="iv" src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/claude.svg" alt=""></div>
+    <div class="ic" style="--x:80%;--y:0%;--k:-18;--d:.7s;background-color:#1e1e1e" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/figma/figma-original.svg" alt=""></div>
+    <div class="ic" style="--x:-10%;--y:36%;--k:28;--d:1.4s;background-color:#1f2430" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vscode/vscode-original.svg" alt=""></div>
+    <div class="ic" style="--x:92%;--y:34%;--k:-26;--d:2.1s;background-color:#161b22" aria-hidden="true"><img class="iv" src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/github.svg" alt=""></div>
+    <div class="ic" style="--x:-2%;--y:70%;--k:16;--d:2.8s;background-color:#ff0000" aria-hidden="true"><img class="iv" src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/youtube.svg" alt=""></div>
+    <div class="ic" style="--x:84%;--y:68%;--k:-20;--d:3.5s;background-color:#e60023" aria-hidden="true"><img class="iv" src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/pinterest.svg" alt=""></div>
+    <div class="ic" style="--x:42%;--y:90%;--k:14;--d:4.2s;background-color:#0b0b0b" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M17.5 7.5A7 7 0 1 0 17.5 16.5M5 19L19 5"/></svg></div>
+  </div>
+  <div class="meta">
+    <span>Web Developer<br>Visual Designer</span>
+    <div class="s"><a href="https://www.instagram.com/noufel.fendi?igsh=cnY3eDl3aDQ4eHM0" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="https://www.facebook.com/nou.fel.265129" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></div>
+    <span>Presented by<br><b>Noufel Fendi</b></span>
+  </div>
+  <p class="lead">نوفل فندي — مقاول ذاتي في مجال تطوير المواقع الإلكترونية، <span>ومصمم واجهات بصرية تعليمية، ومقدم بودكاست، ومشارك تقني وإعلامي في فعاليات مختلفة.</span></p>
+  <div class="cta"><a href="#projects">تصفح أعمالي</a><a href="#contact">تواصل معي</a></div>
+</header>
 
-    <!-- قسم البطل (Hero Section) المحدث -->
-    <section class="mt-8 md:mt-4 flex flex-col items-center">
-        
-        <!-- حاوية الصورة والكلمات -->
-        <div class="relative w-full flex flex-col items-center justify-center min-h-[450px] md:min-h-[550px] mb-8">
-            
-            <h1 class="hero-title text-black absolute top-0 z-0" data-aos="zoom-in" data-aos-duration="1200">NOUFEL</h1>
-            
-            <!-- الصورة والخلفية المائلة -->
-            <div class="relative z-10 mt-16 md:mt-24" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="200">
-                <div class="diagonal-shape"></div>
-                <img src="https://raw.githubusercontent.com/nfel9617-alt/portfolio-/main/noufel.png" alt="Noufel Portrait" class="h-[350px] md:h-[450px] object-contain drop-shadow-2xl relative z-10 bottom-0 pointer-events-none">
-            </div>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
 
-            <h1 class="hero-title text-outline absolute bottom-[-20px] md:bottom-0 z-20 pointer-events-none" data-aos="zoom-in" data-aos-duration="1200" data-aos-delay="100">PORTFOLIO</h1>
-        </div>
+<section id="about">
+  <p class="cnt rv"><b id="cnt">0</b>+ مشاريع ومنصات رقمية تم إنجازها</p>
+  <div class="pills">
+    <span class="rv">HTML / CSS / JS</span><span class="rv">Figma</span><span class="rv">AI Tools</span><span class="rv">مصمم واجهات بصرية</span><span class="rv">تقديم بودكاست</span><span class="rv">متطوع في مختلف الفعاليات</span><span class="rv">مشارك تقني</span><span class="rv">مشارك كإعلامي</span>
+  </div>
+</section>
 
-        <!-- الوصف السريع والأزرار -->
-        <div class="relative z-30 flex flex-col items-center px-4 w-full max-w-3xl">
-            <p class="text-center text-lg font-medium text-gray-600 leading-relaxed mb-8" dir="rtl" data-aos="fade-up" data-aos-delay="400">
-                أنا نوفل، طالب بالمدرسة العليا للإعلام الآلي (ESI). أعمل كمطور ويب، صانع محتوى تعليمي، ومؤسس بودكاست ونادي "طموح". أجمع بين البرمجة وإدارة المجتمعات الرقمية.
-            </p>
-            
-            <div class="flex gap-4" data-aos="fade-up" data-aos-delay="500">
-                <a href="#projects" class="bg-black text-white px-8 py-3 rounded-full font-semibold hover:bg-gray-800 transition shadow-lg hover:shadow-xl">تصفح أعمالي</a>
-                <a href="#contact" class="border-2 border-black text-black px-8 py-3 rounded-full font-semibold hover:bg-black hover:text-white transition bg-white">تواصل معي</a>
-            </div>
-        </div>
-    </section>
+<section id="designs" class="gal">
+  <div><p class="lab">Designs</p><h2>منشورات التصميم</h2></div>
+  <div class="gt" id="gt"></div>
+</section>
 
-    <!-- إحصائيات سريعة (تم التحديث إلى +6) -->
-    <section class="py-16 mt-8 bg-white" data-aos="fade-up">
-        <div class="max-w-3xl mx-auto text-center border-t border-b border-gray-100 py-10">
-            <h3 class="text-6xl font-black font-['Poppins'] text-black mb-2">+6</h3>
-            <p class="text-gray-500 font-bold text-lg">مشاريع ومنصات رقمية تم إنجازها</p>
-        </div>
-    </section>
+<section id="projects" style="background:#0d0d10">
+  <p class="lab">Platforms</p>
+  <h2>المنصات التي طورتها</h2>
+  <div class="show rv"><div id="list"></div><div class="win" id="view"></div></div>
+</section>
 
-    <!-- قسم المهارات -->
-    <section id="about" class="py-16 px-6 md:px-12 bg-white flex flex-col items-center text-center">
-        <h2 class="text-sm tracking-widest uppercase text-gray-400 font-bold mb-4 font-['Poppins']" data-aos="fade-up">Expertise</h2>
-        <h3 class="text-3xl md:text-4xl font-bold mb-10 font-['Poppins']" data-aos="fade-up" data-aos-delay="100">My Skills</h3>
-        
-        <div class="flex flex-wrap justify-center gap-3 max-w-4xl" data-aos="fade-up" data-aos-delay="200">
-            <span class="px-6 py-3 border border-gray-200 rounded-full font-semibold text-gray-800 hover:border-black transition cursor-default">HTML / CSS / JS</span>
-            <span class="px-6 py-3 border border-gray-200 rounded-full font-semibold text-gray-800 hover:border-black transition cursor-default">Figma </span>
-            <span class="px-6 py-3 border border-gray-200 rounded-full font-semibold text-gray-800 hover:border-black transition cursor-default">AI Tools</span>
-            <span class="px-6 py-3 border border-gray-200 rounded-full font-semibold text-gray-800 hover:border-black transition cursor-default">صناعة محتوى تعليمي</span>
-            <span class="px-6 py-3 border border-gray-200 rounded-full font-semibold text-gray-800 hover:border-black transition cursor-default">تقديم بودكاست</span>
-            <span class="px-6 py-3 border border-gray-200 rounded-full font-semibold text-gray-800 hover:border-black transition cursor-default">إدارة المجتمعات</span>
-        </div>
-    </section>
+<section id="contact">
+  <p class="lab">Contact</p>
+  <h2>Let's Work Together</h2>
+  <p>سواء كنت تريد التعاون في مشروع، أو لديك استفسار حول منصاتي التعليمية، أو تبحث عن مطور لموقعك، لا تتردد في التواصل معي.</p>
+  <div class="ct">
+    <a href="mailto:nfel9617@gmail.com"><i class="fa-solid fa-envelope"></i> nfel9617@gmail.com</a>
+    <a href="https://wa.me/213549458915" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> 0549 45 89 15</a>
+  </div>
+  <div class="soc">
+    <a href="https://www.instagram.com/noufel.fendi?igsh=cnY3eDl3aDQ4eHM0" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="https://www.facebook.com/nou.fel.265129" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="https://github.com/nfel9617-alt" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+  </div>
+  <footer>&copy; 2026 Noufel. All rights reserved.</footer>
+</section>
 
-    <!-- قسم المشاريع -->
-    <section id="projects" class="py-24 px-6 md:px-12 bg-gray-50">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-sm tracking-widest uppercase text-gray-400 font-bold mb-2 font-['Poppins'] text-center" data-aos="fade-up">Portfolio</h2>
-            <h3 class="text-3xl md:text-4xl font-bold mb-16 text-center font-['Poppins']" data-aos="fade-up" data-aos-delay="100">Featured Projects</h3>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8" dir="rtl">
-                
-                <!-- المشروع الأول -->
-                <div class="project-card bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-aos="fade-up" data-aos-delay="100">
-                    <div class="flex items-center gap-4 mb-6">
-                        <div class="w-16 h-16 bg-gray-50 border border-gray-100 rounded-2xl flex items-center justify-center p-2 shrink-0">
-                            <img src="https://raw.githubusercontent.com/nfel9617-alt/portfolio-/main/gemini-svg.jpg" alt="لوجو منصة نوفل" class="max-w-full max-h-full object-contain text-xs text-gray-400">
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900">منصة نوفل</h3>
-                    </div>
-                    <p class="text-gray-600 mb-8 flex-grow leading-relaxed">
-                        منصة تعليمية موجهة لطلبة البكالوريا. تحتوي على نظام دراسة متكامل، دروس مشروحة بطريقة مميزة، بالإضافة إلى أدعية وحاسبة خاصة للمعدل.
-                    </p>
-                    <a href="https://nfendi-sudo.github.io/Platform-noufel-bac/" target="_blank" class="project-link w-max border-b-2 border-black pb-1 font-bold text-black transition-all">اكتشف المنصة ←</a>
-                </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const R="https://raw.githubusercontent.com/nfel9617-alt/portfolio-/main/";
+/* ارفع تصاميمك في نفس المستودع بهذه الأسماء (1080×1350) */
+const D=[R+"design1.png",R+"design2.png",R+"design3.png",R+"design4.png"];
+const P=[
+{n:"منصة نوفل",u:"https://nfendi-sudo.github.io/Platform-noufel-bac/",l:R+"gemini-svg.jpg",d:"منصة تعليمية لطلبة البكالوريا: نظام دراسة متكامل، دروس مشروحة، أدعية وحاسبة للمعدل."},
+{n:"Génie académie",u:"https://nfel9617-alt.github.io/Platform-genie-academie/",l:"https://raw.githubusercontent.com/nfel9617-alt/Platform-genie-academie/main/logo1.png",d:"منصة علوم الطبيعة والحياة للبكالوريا: دورات، منهجية إجابة، ومتابعة يومية مع حسابات للطلاب."},
+{n:"منصة موفق",u:"https://mowafaq.vercel.app",i:"fa-solid fa-magnifying-glass",c:"#c8102e",d:"منصة تعليمية لتدريس طلبة البكالوريا بأحدث الميزات، تحت شعار «مسارك نحو التفوق»."},
+{n:"EL PADRE Burgers",u:"https://nfel9617-alt.github.io/risto/",l:"https://nfel9617-alt.github.io/risto/logo.png",d:"منصة مطعم برغر EL PADRE: قائمة الطعام، آراء الزبائن، وخدمة التوصيل، بتصميم عصري وسريع."},
+{n:"Redx School",u:"https://nfel9617-alt.github.io/Redx-School-/",l:R+"logo.png.png",d:"منصة لتسيير دروس الدعم لمؤسسة تعليمية تغطي جميع الأطوار، لإدارة الجداول والطلاب بدقة."},
+{n:"نادي طموح",u:"https://nfel9617-alt.github.io/Tomouh.club/",l:R+"photo_2026-03-05_02-13-20%201.png",d:"المنصة الرسمية لنادي طموح: الأنشطة والفعاليات ومعلومات الأعضاء في مكان واحد."},
+{n:"موقع عيادة أسنان",u:"https://dentist-website-navy-one.vercel.app/",i:"fa-solid fa-tooth",c:"#38bdf8",d:"موقع عصري لعيادة أسنان بواجهة عربي/إنجليزي: الخدمات، حجز موعد، قبل وبعد، وآراء المرضى."},
+{n:"فقاعات لينا",u:"https://nfel9617-alt.github.io/foq/",l:R+"logo.png",d:"منصة تجارية عصرية لبيع الأسماء (الفايتر) بتجربة استخدام سلسة."}
+];
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+gsap.registerPlugin(ScrollTrigger);
 
-                <!-- المشروع الثاني -->
-                <div class="project-card bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-aos="fade-up" data-aos-delay="200">
-                    <div class="flex items-center gap-4 mb-6">
-                        <div class="w-16 h-16 bg-gray-50 border border-gray-100 rounded-2xl flex items-center justify-center p-2 shrink-0">
-                            <img src="https://raw.githubusercontent.com/nfel9617-alt/portfolio-/main/logo.png.png" alt="لوجو Redx School" class="max-w-full max-h-full object-contain text-xs text-gray-400">
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900">منصة Redx School</h3>
-                    </div>
-                    <p class="text-gray-600 mb-8 flex-grow leading-relaxed">
-                        منصة متخصصة في تسيير دروس الدعم لمؤسسة تعليمية تغطي جميع الأطوار الدراسية، لتسهيل إدارة الجداول والطلاب بدقة واحترافية.
-                    </p>
-                    <a href="https://nfel9617-alt.github.io/Redx-School-/" target="_blank" class="project-link w-max border-b-2 border-black pb-1 font-bold text-black transition-all">عرض المشروع ←</a>
-                </div>
+/* تمرير ناعم (Lenis) متزامن مع ScrollTrigger */
+const lenis=new Lenis();lenis.on('scroll',ScrollTrigger.update);
+gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href');lenis.scrollTo(id.length>1?$(id):0)}));
 
-                <!-- المشروع الثالث -->
-                <div class="project-card bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-aos="fade-up" data-aos-delay="300">
-                    <div class="flex items-center gap-4 mb-6">
-                        <div class="w-16 h-16 bg-gray-50 border border-gray-100 rounded-2xl flex items-center justify-center p-2 shrink-0">
-                            <img src="https://raw.githubusercontent.com/nfel9617-alt/portfolio-/main/photo_2026-03-05_02-13-20%201.png" alt="لوجو نادي طموح" class="max-w-full max-h-full object-contain text-xs text-gray-400">
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900">منصة نادي طموح</h3>
-                    </div>
-                    <p class="text-gray-600 mb-8 flex-grow leading-relaxed">
-                        المنصة الرسمية لنادي طموح. تجمع كافة أعمال النادي من أنشطة، فعاليات، ومعلومات تهم الأعضاء والمتابعين في مكان واحد منظم.
-                    </p>
-                    <a href="https://nfel9617-alt.github.io/Tomouh.club/" target="_blank" class="project-link w-max border-b-2 border-black pb-1 font-bold text-black transition-all">عرض المشروع ←</a>
-                </div>
+/* شريط متحرك */
+const W=['Web Developer','Visual Designer','Podcast Host','Event Volunteer','Tech Participant','Media Participant'];
+$('#mq').innerHTML=[...W,...W,...W,...W].map(w=>`<span>${w}</span>`).join('');
 
-                <!-- المشروع الرابع -->
-                <div class="project-card bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-aos="fade-up" data-aos-delay="400">
-                    <div class="flex items-center gap-4 mb-6">
-                        <div class="w-16 h-16 bg-gray-50 border border-gray-100 rounded-2xl flex items-center justify-center p-2 shrink-0">
-                            <img src="https://raw.githubusercontent.com/nfel9617-alt/portfolio-/main/logo.png" alt="لوجو فقاعات لينا" class="max-w-full max-h-full object-contain text-xs text-gray-400">
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900">منصة فقاعات لينا</h3>
-                    </div>
-                    <p class="text-gray-600 mb-8 flex-grow leading-relaxed">
-                        منصة تجارية عصرية لبيع الأسماء (الفايتر) بطريقة مميزة، حديثة، وتوفر تجربة مستخدم سلسة وسهلة للعملاء.
-                    </p>
-                    <a href="https://nfel9617-alt.github.io/foq/" target="_blank" class="project-link w-max border-b-2 border-black pb-1 font-bold text-black transition-all">عرض المشروع ←</a>
-                </div>
+/* مؤشر مخصص + أزرار مغناطيسية */
+if(matchMedia('(pointer:fine)').matches){
+  const c=$('#cur'),qx=gsap.quickTo(c,'x',{duration:.35}),qy=gsap.quickTo(c,'y',{duration:.35});
+  addEventListener('pointermove',e=>{qx(e.clientX);qy(e.clientY)});
+  document.addEventListener('pointerover',e=>c.classList.toggle('h',!!e.target.closest('a,button,.post')));
+  $$('.cta a,.ct a,nav .pill').forEach(el=>{
+    el.addEventListener('pointermove',e=>{const b=el.getBoundingClientRect();gsap.to(el,{x:(e.clientX-b.left-b.width/2)*.3,y:(e.clientY-b.top-b.height/2)*.4,duration:.3})});
+    el.addEventListener('pointerleave',()=>gsap.to(el,{x:0,y:0,duration:.7,ease:'elastic.out(1,.4)'}))});
+}
 
-                <!-- المشروع الخامس -->
-                <div class="project-card bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-aos="fade-up" data-aos-delay="500">
-                    <div class="flex items-center gap-4 mb-6">
-                        <div class="w-16 h-16 bg-gray-50 border border-gray-100 rounded-2xl flex items-center justify-center p-2 shrink-0">
-                            <img src="https://raw.githubusercontent.com/nfel9617-alt/Platform-genie-academie/main/logo1.png" alt="لوجو Génie académie" class="max-w-full max-h-full object-contain text-xs text-gray-400">
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900">منصة Génie académie</h3>
-                    </div>
-                    <p class="text-gray-600 mb-8 flex-grow leading-relaxed">
-                        منصة تعليمية متخصصة في مادة علوم الطبيعة والحياة لطلبة البكالوريا، تقدم دورات، منهجية إجابة دقيقة، ومتابعة يومية مع نظام تسجيل وحسابات للطلاب.
-                    </p>
-                    <a href="https://nfel9617-alt.github.io/Platform-genie-academie/" target="_blank" class="project-link w-max border-b-2 border-black pb-1 font-bold text-black transition-all">عرض المشروع ←</a>
-                </div>
+/* دخول الهيرو */
+const B=$('.big');B.innerHTML=[...B.textContent].map(c=>`<span>${c}</span>`).join('');
+gsap.timeline({defaults:{ease:'power4.out'}})
+ .from('.big span',{yPercent:120,duration:1.2,stagger:.06})
+ .from('.me',{y:80,opacity:0,duration:1.2},'-=.9')
+ .from('.ic',{opacity:0,duration:.6,stagger:.1},'-=.6')
+ .from('.ic img,.ic svg',{scale:0,rotate:-90,duration:.9,stagger:.1,ease:'back.out(2)'},'<')
+ .from('.meta,.lead,.cta a',{y:30,opacity:0,stagger:.1,duration:.8},'-=.5');
+gsap.to('.big',{yPercent:-30,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('.me',{y:70,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 
-                <!-- المشروع السادس (الجديد: Risto) -->
-                <div class="project-card bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col" data-aos="fade-up" data-aos-delay="600">
-                    <div class="flex items-center gap-4 mb-6">
-                        <div class="w-16 h-16 bg-gray-50 border border-gray-100 rounded-2xl flex items-center justify-center p-2 shrink-0">
-                            <!-- يمكنك تغيير رابط الصورة أدناه برابط شعار منصة ريستو الفعلي -->
-                            <img src="https://raw.githubusercontent.com/nfel9617-alt/portfolio-/main/resto.png" alt="لوجو منصة Risto" class="max-w-full max-h-full object-contain opacity-70">
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900">منصة el padre Burgers </h3>
-                    </div>
-                    <p class="text-gray-600 mb-8 flex-grow leading-relaxed">
-                        منصة عصرية متخصصة للمطاعم لعرض وإدارة قوائم الطعام (Menu) الرقمية، تتميز بتصميم جذاب لتوفير تجربة مستخدم سلسة في تصفح الأطباق.
-                    </p>
-                    <a href="https://nfel9617-alt.github.io/risto/" target="_blank" class="project-link w-max border-b-2 border-black pb-1 font-bold text-black transition-all">عرض المشروع ←</a>
-                </div>
+/* بارالاكس الأيقونات مع حركة الماوس */
+const h=$('.hero');let f=0;
+h.addEventListener('pointermove',e=>{if(f)return;f=requestAnimationFrame(()=>{const b=h.getBoundingClientRect();h.style.setProperty('--mx',((e.clientX-b.left)/b.width-.5)*2);h.style.setProperty('--my',((e.clientY-b.top)/b.height-.5)*2);f=0})});
 
-            </div>
-        </div>
-    </section>
+/* ظهور العناصر + عداد */
+gsap.set('.rv',{autoAlpha:0,y:40});
+ScrollTrigger.batch('.rv',{start:'top 90%',once:true,onEnter:b=>gsap.to(b,{autoAlpha:1,y:0,stagger:.1,duration:.8,ease:'power3.out',overwrite:true})});
+const N={v:0};
+gsap.to(N,{v:P.length,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:'#cnt',start:'top 90%',once:true},onUpdate(){$('#cnt').textContent=Math.round(N.v)}});
 
-    <!-- قسم التواصل -->
-    <section id="contact" class="py-24 px-6 md:px-12 bg-black text-white text-center">
-        <h2 class="text-3xl md:text-5xl font-bold mb-6 font-['Poppins']" data-aos="fade-up">Let's Work Together</h2>
-        <p class="mb-12 text-gray-400 max-w-xl mx-auto leading-relaxed" dir="rtl" data-aos="fade-up" data-aos-delay="100">
-            سواء كنت تريد التعاون في مشروع، أو لديك استفسار حول منصاتي التعليمية، أو تبحث عن مطور لبرمجياتك، لا تتردد في التواصل معي.
-        </p>
-        
-        <div class="flex flex-wrap justify-center gap-6 mb-16" data-aos="fade-up" data-aos-delay="200">
-            <a href="mailto:nfel9617@gmail.com" class="flex items-center gap-3 bg-gray-900 hover:bg-gray-800 px-8 py-4 rounded-full transition font-semibold">
-                <i class="fa-solid fa-envelope"></i> nfel9617@gmail.com
-            </a>
-            <a href="https://wa.me/213549458915" target="_blank" class="flex items-center gap-3 bg-white text-black hover:bg-gray-200 px-8 py-4 rounded-full transition font-bold">
-                <i class="fa-brands fa-whatsapp text-xl"></i> 0549 45 89 15
-            </a>
-        </div>
+/* منشورات التصميم: شكل إنستغرام، سكرول أفقي مثبّت، إمالة ثلاثية الأبعاد، إعجاب */
+const G=$('#gt');
+G.innerHTML=D.map((s,i)=>`<figure class="post"><div class="fr"><div class="top"><span class="av"></span><b>noufel.fendi</b><i class="fa-solid fa-ellipsis"></i></div><div class="ph"><em>${i+1}</em><small>تصميم ${i+1}</small><img src="${s}" alt="تصميم ${i+1}" loading="lazy" decoding="async" onerror="this.remove()"></div><div class="act"><button class="lk" aria-label="like"><i class="fa-regular fa-heart"></i></button><i class="fa-regular fa-comment"></i><i class="fa-regular fa-paper-plane"></i><i class="fa-regular fa-bookmark"></i></div><p class="cap"><b>noufel.fendi</b> تصميم ${i+1}</p></div></figure>`).join('');
+G.addEventListener('pointermove',e=>{const c=e.target.closest('.fr');if(!c)return;const b=c.getBoundingClientRect();gsap.to(c,{rotateY:((e.clientX-b.left)/b.width-.5)*14,rotateX:-((e.clientY-b.top)/b.height-.5)*14,transformPerspective:800,duration:.4})});
+G.addEventListener('pointerout',e=>{const c=e.target.closest('.fr');if(c&&!c.contains(e.relatedTarget))gsap.to(c,{rotateX:0,rotateY:0,duration:.6})});
+G.addEventListener('click',e=>{const b=e.target.closest('.lk');if(!b)return;const on=b.classList.toggle('on');b.firstElementChild.className=on?'fa-solid fa-heart':'fa-regular fa-heart';gsap.fromTo(b,{scale:1.6},{scale:1,duration:.5,ease:'back.out(3)'})});
+G.addEventListener('dblclick',e=>{const p=e.target.closest('.fr');if(p){const b=p.querySelector('.lk');if(!b.classList.contains('on'))b.click()}});
+gsap.matchMedia().add('(min-width:801px)',()=>{
+  gsap.to(G,{x:()=>-(G.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'#designs',pin:true,scrub:1,start:'top top',end:()=>'+='+(G.scrollWidth-innerWidth+300),invalidateOnRefresh:true}})});
 
-        <div class="flex justify-center gap-8 text-2xl text-gray-500" data-aos="fade-up" data-aos-delay="300">
-            <a href="https://www.instagram.com/noufel.fendi?igsh=cnY3eDl3aDQ4eHM0" target="_blank" class="hover:text-white transition transform hover:scale-110"><i class="fa-brands fa-instagram"></i></a>
-            <a href="https://www.facebook.com/nou.fel.265129" target="_blank" class="hover:text-white transition transform hover:scale-110"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="#" target="_blank" class="hover:text-white transition transform hover:scale-110"><i class="fa-brands fa-github"></i></a>
-        </div>
-        
-        <p class="mt-20 text-sm text-gray-600 font-['Poppins'] tracking-wider">© 2026 Noufel. All rights reserved.</p>
-    </section>
-
-    <!-- تفعيل مكتبة AOS للحركات -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        AOS.init({
-            once: true,
-            offset: 50,
-        });
-    </script>
+/* عرض المنصات: معاينة حية تلقائية داخل نافذة */
+const L=$('#list'),V=$('#view');let sel=0,mob=false,live=false;
+L.innerHTML=P.map((p,i)=>`<button data-i="${i}"><b>0${i+1}</b><span>${p.n}</span></button>`).join('');
+const logo=p=>p.l?`<img src="${p.l}" alt="" loading="lazy">`:`<i class="${p.i}" style="color:${p.c}"></i>`;
+function fit(){const s=$('.scr'),r=$('#fr');if(!r)return;const w=mob?390:1280,hh=mob?844:800,k=Math.min(s.clientWidth/w,s.clientHeight/hh);r.style.cssText=`width:${w}px;height:${hh}px;transform:scale(${k});left:${(s.clientWidth-w*k)/2}px;top:${(s.clientHeight-hh*k)/2}px`}
+function show(i){sel=i;const p=P[i];[...L.children].forEach((b,j)=>b.classList.toggle('on',j==i));
+V.className='win'+(mob?' m':'');
+V.innerHTML=`<div class="bar"><s></s><s></s><s></s><em>${p.u?p.u.replace(/^https?:\/\//,''):'coming soon'}</em><button data-m="0" class="${mob?'':'on'}">Desktop</button><button data-m="1" class="${mob?'on':''}">Mobile</button></div><div class="scr">${p.u&&live?`<iframe id="fr" src="${p.u}" title="${p.n}"></iframe>`:`<div><div class="lg">${logo(p)}</div>${p.u?'':'<small style="color:var(--mut)">الرابط قريباً</small>'}</div>`}</div><div class="foot"><div><h3>${p.n}</h3><p>${p.d}</p></div>${p.u?`<div class="btns" style="flex:none"><a href="${p.u}" target="_blank" rel="noopener">فتح الموقع ↗</a></div>`:''}</div>`;fit();
+gsap.from('.foot h3,.foot p',{y:16,opacity:0,stagger:.08,duration:.5})}
+L.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+V.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){mob=b.dataset.m=='1';show(sel)}});
+addEventListener('resize',fit);
+show(0);
+ScrollTrigger.create({trigger:'.show',start:'top 85%',once:true,onEnter:()=>{live=true;show(sel)}});
+addEventListener('load',()=>ScrollTrigger.refresh());
+</script>
 </body>
 </html>
